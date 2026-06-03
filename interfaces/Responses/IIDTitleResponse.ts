@@ -1,5 +1,6 @@
-import IBasicResponse from "./Responses/IBasicResponse";
-import IPoster from "./IPoster";
+import IPoster from "../Data/IPoster";
+import IBasicResponse from "./IBasicResponse";
+
 
 export default interface IIDTitleResponse extends IBasicResponse, IPoster {
   Rated: string,
@@ -13,7 +14,7 @@ export default interface IIDTitleResponse extends IBasicResponse, IPoster {
   Language: string,
   Country: string,
   Awards: string,
-  Ratings: any[],
+  Ratings: unknown[],
   Metascore: string,
   imdbRating: string,
   imdbVotes: string,

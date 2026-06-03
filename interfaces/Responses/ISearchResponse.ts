@@ -1,5 +1,6 @@
-import IBasicResponse from "./Responses/IBasicResponse";
-import IPoster from "./IPoster";
+import IPoster from "../Data/IPoster";
+import IBasicResponse from "./IBasicResponse";
+
 
 export default interface ISearchResponse extends IBasicResponse {
   Search: Array<IPoster>,
