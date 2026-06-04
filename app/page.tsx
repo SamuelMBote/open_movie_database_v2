@@ -8,9 +8,9 @@ export default function Home() {
   search_parameters.page = 2
 
   return (
-    <div className="flex flex-col gap-2">
-      <nav className="bg-white m-2 p-1">Header</nav>
-      <div className="grid grid-cols-4 gap-4 p-2 m-4 *:bg-white *:w-full *:h-48">
+    <div className="flex flex-col gap-4 lg:gap-2">
+      <nav className="bg-white m-2 p-2 rounded-xl">Header</nav>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-2 *:bg-white *:w-full *:h-52 *:rounded-xl">
         <div></div>
         <div></div>
         <div></div>
@@ -21,7 +21,7 @@ export default function Home() {
         <div></div>
         <div></div>
         <div></div>
-        <div className="col-span-2">
+        <div className="col-span-2 hidden md:block">
 
         </div>
       </div>
