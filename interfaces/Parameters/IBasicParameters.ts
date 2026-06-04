@@ -24,6 +24,4 @@ export default interface IBasicParameters {
    * @default 1
    */
   v?: number;
-
-  parameters: string;
 }

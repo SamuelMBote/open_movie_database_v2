@@ -9,7 +9,7 @@ export default class SearchParameters implements ISearchParameters {
   private _r?: ISearchParameters['r'] = 'json';
   private _callback?: ISearchParameters['callback'];
   private _v?: ISearchParameters['v'] = 1;
-  private _parameters: ISearchParameters['parameters'] = '';
+  private _parameters: string = '';
 
   get s(): ISearchParameters['s'] {
     return this._s;
@@ -58,7 +58,7 @@ export default class SearchParameters implements ISearchParameters {
     this._v = value;
   }
 
-  get parameters(): ISearchParameters['parameters'] {
+  get parameters(): string {
 
     if (!this._s || !this._s.trim()) {
       throw new Error("Search term 's' is required and cannot be empty.");

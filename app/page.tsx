@@ -1,30 +1,31 @@
-'use client';
-import SearchParameters from "@/classes/SearchParameters";
 
-export default function Home() {
+import fetchAPI from "@/actions/fetchAPI";
+import Search from "@/classes/Search";
+import SearchParameters from "@/classes/SearchParameters";
+import PagesControl from "@/components/PagesControl";
+import PosterComponent from "@/components/Poster";
+
+
+export default async function Home() {
   const search_parameters = new SearchParameters()
   search_parameters.s = 'Star Wars';
   search_parameters.type = 'movie'
-  search_parameters.page = 2
+  search_parameters.page = 1
+  const data = await fetchAPI<Search>(search_parameters.parameters)
 
   return (
     <div className="flex flex-col gap-4 lg:gap-2">
-      <nav className="bg-white m-2 p-2 rounded-xl">Header</nav>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-2 *:bg-white *:w-full *:h-52 *:rounded-xl">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
+      <PagesControl totalResults={data.totalResults} currentPage={search_parameters.page || 1} />
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-2 *:bg-white *:w-full *:rounded-xl">
+        {data.Search.map(item => {
+          return <PosterComponent key={item.imdbID} {...item} />
+        })}
         <div className="col-span-2 hidden md:block">
 
+          {data.totalResults}
+          {data.Response}
         </div>
       </div>
-    </div>
+    </div >
   );
 }

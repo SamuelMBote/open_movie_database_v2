@@ -9,7 +9,7 @@ export default class IDTitleParameters implements IIDTitleParameters {
   private _r?: IIDTitleParameters['r'] = 'json';
   private _callback?: IIDTitleParameters['callback'];
   private _v?: IIDTitleParameters['v'] = 1;
-  private _parameters: IIDTitleParameters['parameters'] = '';
+  private _parameters: string = '';
 
 
   get i(): IIDTitleParameters['i'] {
@@ -62,7 +62,7 @@ export default class IDTitleParameters implements IIDTitleParameters {
     this._v = value;
   }
 
-  get parameters(): IIDTitleParameters['parameters'] {
+  get parameters(): string {
     if (!this._i && !this._t) {
       throw new Error("Either 'i' (IMDb ID) or 't' (Title) must be provided.");
     }
