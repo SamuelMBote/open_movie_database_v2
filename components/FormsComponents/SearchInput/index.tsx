@@ -1,12 +1,11 @@
 'use client';
 import React from 'react'
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../ui/input-group'
 import { ChevronDownIcon, Search } from 'lucide-react'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '../ui/dropdown-menu'
 import useSearchTypeStore from '@/store/useSearchTypeStore';
 import search_types from '@/utils/search_types';
-import ESearchType from '@/enums/ESearchType';
 import isESearchType from '@/functions/isESearchType';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const SearchInput = () => {
   const search_type_value = useSearchTypeStore((state) => state.value)
@@ -16,7 +15,7 @@ const SearchInput = () => {
     console.log({ search_type_value, search_type_text })
   }, [search_type_value, search_type_text])
   return (
-    <InputGroup className="w-full bg-white rounded-xl">
+    <InputGroup className="w-full mb-2 bg-white rounded-xl p-2">
       <InputGroupInput placeholder="Search..." />
       <InputGroupAddon>
         <Search />
