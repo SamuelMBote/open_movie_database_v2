@@ -1,9 +1,11 @@
+import EType from "@/enums/ETypes";
+
 export default interface IBasicParameters {
   /**
  * 	Type of result to return.
  * @default '<empty>'
  */
-  type?: 'movie' | 'series' | 'episode';
+  type?: EType;
   /**
   * Year of release.
   * @default "<empty>"
