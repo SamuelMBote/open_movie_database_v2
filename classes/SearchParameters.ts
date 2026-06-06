@@ -1,7 +1,8 @@
 import ISearchParameters from "@/interfaces/Parameters/ISearchParameters";
+import Parameters from "./Parameters";
 
 
-export default class SearchParameters implements ISearchParameters {
+export default class SearchParameters extends Parameters implements ISearchParameters {
   private _s: ISearchParameters['s'] = '';
   private _page?: ISearchParameters['page'];
   private _type?: ISearchParameters['type'];
@@ -9,7 +10,6 @@ export default class SearchParameters implements ISearchParameters {
   private _r?: ISearchParameters['r'] = 'json';
   private _callback?: ISearchParameters['callback'];
   private _v?: ISearchParameters['v'] = 1;
-  private _parameters: string = '';
 
   get s(): ISearchParameters['s'] {
     return this._s;
@@ -58,20 +58,4 @@ export default class SearchParameters implements ISearchParameters {
     this._v = value;
   }
 
-  get parameters(): string {
-
-    if (!this._s || !this._s.trim()) {
-      throw new Error("Search term 's' is required and cannot be empty.");
-    }
-    const s = this._s && this._s.trim() ? `&s=${encodeURIComponent(this._s)}` : '';
-
-    const page = this._page ? `&page=${this._page}` : '';
-    const type = this._type ? `&type=${this._type}` : '';
-    const y = this._y ? `&y=${this._y}` : '';
-    const r = this._r ? `&r=${this._r}` : '';
-    const callback = this._callback ? `&callback=${this._callback}` : '';
-    const v = this._v ? `&v=${this._v}` : '';
-    this._parameters = `${s}${page}${type}${y}${r}${callback}${v}`;
-    return this._parameters
-  }
 }

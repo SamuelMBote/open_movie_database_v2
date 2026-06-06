@@ -1,6 +1,7 @@
 import IIDTitleParameters from "@/interfaces/Parameters/IIDTitleParameters";
+import Parameters from "./Parameters";
 
-export default class IDTitleParameters implements IIDTitleParameters {
+export default class IDTitleParameters extends Parameters implements IIDTitleParameters {
   private _i?: IIDTitleParameters['i'];
   private _t?: IIDTitleParameters['t'];
   private _plot?: IIDTitleParameters['plot'] = 'short';
@@ -9,8 +10,6 @@ export default class IDTitleParameters implements IIDTitleParameters {
   private _r?: IIDTitleParameters['r'] = 'json';
   private _callback?: IIDTitleParameters['callback'];
   private _v?: IIDTitleParameters['v'] = 1;
-  private _parameters: string = '';
-
 
   get i(): IIDTitleParameters['i'] {
     return this._i;
@@ -60,22 +59,6 @@ export default class IDTitleParameters implements IIDTitleParameters {
   }
   set v(value: IIDTitleParameters['v']) {
     this._v = value;
-  }
-
-  get parameters(): string {
-    if (!this._i && !this._t) {
-      throw new Error("Either 'i' (IMDb ID) or 't' (Title) must be provided.");
-    }
-    const i = this._i ? `&i=${this._i}` : '';
-    const t = this._t ? `&t=${this._t}` : '';
-    const plot = this._plot ? `&plot=${this._plot}` : '';
-    const type = this._type ? `&type=${this._type}` : '';
-    const y = this._y ? `&y=${this._y}` : '';
-    const r = this._r ? `&r=${this._r}` : '';
-    const callback = this._callback ? `&callback=${this._callback}` : '';
-    const v = this._v ? `&v=${this._v}` : '';
-    this._parameters = `${i}${t}${plot}${type}${y}${r}${callback}${v}`;
-    return this._parameters;
   }
 
 }
