@@ -4,13 +4,11 @@ import Image from 'next/image'
 import React from 'react'
 import { Skeleton } from '../ui/skeleton'
 
-
-
-const PosterComponent: React.FC<IPoster> = ({ Title, Poster }) => {
+const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID }) => {
   const [hasError, setHasError] = React.useState(false)
 
   if (hasError) {
-    return <article className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
+    return <article onClick={() => { }} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
       <Skeleton className="w-full h-full bg-gray-300 object-cover "
       />
       <div className="absolute inset-0 backdrop-blur-sm rounded-xl" />
@@ -21,7 +19,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster }) => {
   }
 
   return (
-    <article className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
+    <article onClick={() => { }} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
       <Image
         loading="eager"
         width={300}

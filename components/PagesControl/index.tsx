@@ -2,6 +2,7 @@
 import React from 'react'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '../ui/pagination'
 import countPages from '@/functions/countPages'
+import range from '@/functions/range'
 type PagesControlProps = {
   totalResults: string | number,
   currentPage: number
@@ -10,9 +11,6 @@ type PagesControlProps = {
 const DOTS = 'DOTS' as const
 
 type PaginationRange = Array<number | typeof DOTS>
-
-const range = (start: number, end: number) =>
-  Array.from({ length: end - start + 1 }, (_, index) => start + index)
 
 const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
   const pages = countPages(totalResults)
