@@ -5,7 +5,7 @@ type ActionParameters = {
   setSearchParameters: (parameters: ISearchParameters | IIDTitleParameters) => void
 }
 const useSearchParametersStore = create<(ISearchParameters | IIDTitleParameters) & ActionParameters>(set => ({
-  s: '',
+  s: 'Samuel',
   page: 1,
   i: '',
   t: '',
