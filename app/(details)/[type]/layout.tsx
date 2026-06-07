@@ -11,15 +11,9 @@ export default function MovieLayout({
   children: React.ReactNode;
 }>) {
   return (
-
-    <html lang="en">
-      <body>
-        <main className="bg-red-500">
-          {children}</main>
-      </body>
-    </html>
-
-
+    <div className="min-h-full container mx-auto basis-[80%] my-auto rounded-2xl shadow-2xl/30  p-2 bg-linear-to-t from-gray-500 to-gray-600 ">
+      {children}
+    </div>
 
   );
 }
