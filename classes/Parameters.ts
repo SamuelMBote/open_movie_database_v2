@@ -20,6 +20,8 @@ export default class Parameters {
     return this._parameters
   }
 
+
+
   private setParameterItem(key: string, value: string) {
 
     this._parameters.set(key, value)

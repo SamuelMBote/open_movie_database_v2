@@ -1,7 +1,8 @@
 import IFullMovie from "@/interfaces/Data/IFullMovie";
 import IIDTitleResponse from "@/interfaces/Responses/IIDTitleResponse";
+import ExtractObject from "./ExtractObject";
 
-export default class FullMovie implements IFullMovie {
+export default class FullMovie extends ExtractObject implements IFullMovie {
   private readonly _imdbID: string;
   private readonly _Title: string;
   private readonly _Year: string | number;
@@ -18,7 +19,7 @@ export default class FullMovie implements IFullMovie {
   private readonly _Language: string;
   private readonly _Country: string;
   private readonly _Awards: string;
-  private readonly _Ratings: unknown[];
+  private readonly _Ratings: Array<{ Source: string, Value: string }>;
   private readonly _Metascore: string;
   private readonly _imdbRating: string;
   private readonly _imdbVotes: string;
@@ -30,6 +31,7 @@ export default class FullMovie implements IFullMovie {
   private _Error?: string | undefined;
 
   constructor(response: IFullMovie | IIDTitleResponse) {
+    super();
     this._imdbID = response.imdbID;
     this._Title = response.Title;
     this._Year = response.Year;

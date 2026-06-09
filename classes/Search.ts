@@ -1,14 +1,16 @@
 import IPoster from "@/interfaces/Data/IPoster";
 import ISearch from "@/interfaces/Data/ISearch";
 import ISearchResponse from "@/interfaces/Responses/ISearchResponse";
+import ExtractObject from "./ExtractObject";
 
-export default class Search implements ISearch {
+export default class Search extends ExtractObject implements ISearch {
   private readonly _Search: Array<IPoster>;
   private readonly _totalResults: string | number;
   private readonly _Response: string;
   private _Error?: string;
 
   constructor(response: ISearchResponse | ISearch) {
+    super();
     this._Search = response.Search;
     this._totalResults = response.totalResults;
     this._Response = response.Response;
