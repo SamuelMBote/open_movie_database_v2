@@ -14,7 +14,7 @@ export default interface IIDTitleResponse extends IBasicResponse, IPoster {
   Language: string,
   Country: string,
   Awards: string,
-  Ratings: unknown[],
+  Ratings: Array<{ Source: string, Value: string }>,
   Metascore: string,
   imdbRating: string,
   imdbVotes: string,

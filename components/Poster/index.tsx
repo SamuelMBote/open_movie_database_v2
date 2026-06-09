@@ -15,7 +15,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
   }
   if (hasError) {
     return <article onClick={() => { goTo() }} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
-      <Skeleton className="w-full h-full bg-gray-300 object-cover "
+      <Skeleton className="w-full h-full bg-gray-400 "
       />
       <div className="absolute inset-0 backdrop-blur-sm rounded-xl" >
         <div className="absolute inset-0 flex items-center justify-center p-3 ">
