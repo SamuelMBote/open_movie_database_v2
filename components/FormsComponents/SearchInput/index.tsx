@@ -1,22 +1,25 @@
 'use client';
 import React from 'react'
 import { ChevronDownIcon, Search } from 'lucide-react'
-import useSearchTypeStore from '@/store/useSearchTypeStore';
 import search_types from '@/utils/search_types';
 import isESearchType from '@/functions/isESearchType';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
+import useSearchStore from '@/store/useSearchStore';
 const SearchInput = () => {
-  const search_type_value = useSearchTypeStore((state) => state.value)
-  const search_type_text = useSearchTypeStore((state) => state.text)
-  const setSearchType = useSearchTypeStore(state => state.setSearchType)
+  const searchType = useSearchStore((state) => state.searchType)
+  const searchString = useSearchStore((state) => state.searchString)
+  const setSearchType = useSearchStore(state => state.setSearchType)
+  const setSearchString = useSearchStore(state => state.setSearchString)
+
   React.useEffect(() => {
-    console.log({ search_type_value, search_type_text })
-  }, [search_type_value, search_type_text])
+  }, [searchType.value])
   return (
+
     <InputGroup className="w-full mb-2 bg-white rounded-xl p-2">
-      <InputGroupInput placeholder="Search..." />
+      <InputGroupInput value={searchString} onChange={(event) => {
+        setSearchString(event.currentTarget.value)
+      }} placeholder="Search..." />
       <InputGroupAddon>
         <Search />
       </InputGroupAddon>
@@ -24,7 +27,7 @@ const SearchInput = () => {
         <DropdownMenu >
           <DropdownMenuTrigger asChild>
             <InputGroupButton className="pr-1.5! text-xs rounded-2xl bg-transparent border-none outline-none hover:border-none hover:outline-none">
-              {search_type_text || 'Search In...'} <ChevronDownIcon className="size-3" />
+              {searchType.text || 'Search In...'} <ChevronDownIcon className="size-3" />
             </InputGroupButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="[--radius:0.95rem] rounded-xl">
@@ -32,7 +35,7 @@ const SearchInput = () => {
               <DropdownMenuLabel>Type of Search</DropdownMenuLabel>
 
               <DropdownMenuRadioGroup
-                value={search_type_value}
+                value={searchType.value}
                 onValueChange={(value) => {
                   if (isESearchType(value)) {
                     setSearchType(value)
@@ -50,7 +53,8 @@ const SearchInput = () => {
           </DropdownMenuContent>
         </DropdownMenu>
       </InputGroupAddon>
-    </InputGroup >)
+    </InputGroup >
+  )
 }
 
 export default SearchInput
