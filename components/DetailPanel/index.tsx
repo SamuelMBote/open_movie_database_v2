@@ -12,7 +12,20 @@ type FullMovieData = {
 type DetailPanelProps = {
   data: FullMovieData
 }
+const Paragraph = ({ children, spanText }: React.PropsWithChildren & { spanText: string }) => {
+  if (!children) {
+    return null
+  }
+  return <p className='text-white flex flex-col'>
+    <span className='font-bold mr-4'>{spanText}:</span>
+    {children}
+  </p>
+}
+const TextToList = ({ spanText, value }: { spanText: string, value: string }) => {
+  if (!value) return null;
+  return <ul className='text-white '><span className='font-bold mr-4'>{spanText}:</span>{String(value).split(', ').map((data, index) => <li key={index} >{data}</li>)}</ul>
 
+}
 const DetailPanel = ({ data }: DetailPanelProps) => {
   const [hasError, setHasError] = React.useState(false)
   const { setMovieData, setActiveMovie } = useFullMovie()
@@ -25,93 +38,87 @@ const DetailPanel = ({ data }: DetailPanelProps) => {
     return () => {
       updateHeader(false, null)
     }
-  }, [])
+  }, [data])
+
 
   return (
     <div className='grid grid-cols-1 xl:grid-cols-3 gap-4'>
 
-      <div className='flex items-center justify-center'>
-        <Skeleton className={`w-full h-full rounded-2xl bg-gray-400 ${!hasError ? 'hidden' : 'block'}`} />
+      <div className='aspect-9/16 w-full max-w-sm mx-auto my-auto flex xl:flex-col items-center justify-center'>
+        {hasError && <Skeleton className={` w-full h-full   rounded-2xl bg-gray-400`} />}
         <Image
-          width={1080}
-          height={1920}
+          width={720}
+          height={1280}
+          loading='eager'
           src={data.Poster}
           alt={data.Title}
           onError={() => setHasError(true)}
-          className={`w-full h-full rounded-2xl ${hasError ? 'hidden' : 'block'}`} />
+          className={`object-cover  rounded-2xl ${hasError ? 'hidden' : 'block'}`} />
       </div>
-      <div className='col-span-2 grid grid-cols-1 sm:grid-cols-2 *:flex *:flex-col *:gap-4'>
+      <div className='col-spanText-2 grid grid-cols-1 sm:grid-cols-2 *:flex *:flex-col *:gap-4'>
         <div className=''>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Director</span>
+          <Paragraph spanText='Director'>
             {data.Director}
-          </p>
+          </Paragraph>
+          <TextToList spanText='Writer(s)' value={data.Writer} />
+          <TextToList spanText='Actor(s)' value={data.Actors} />
+          <Paragraph spanText='Production'>
+            {data.Production}
+          </Paragraph>
 
-          <ul className='text-white '><span className='font-bold mr-4'>Writer:</span>{String(data.Writer).split(', ').map((writer, index) => <li key={index} >{writer}</li>)}</ul>
+          <TextToList spanText='Genre(s)' value={data.Genre} />
 
-          <ul className='text-white '><span className='font-bold mr-4'>Actors:</span>{String(data.Actors).split(', ').map((actor, index) => <li key={index} >{actor}</li>)}</ul>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Production:</span>{data.Production}
-          </p>
+          <TextToList spanText='Award(s)' value={data.Awards} />
 
-          <ul className='text-white '><span className='font-bold mr-4'>Genre:</span>{String(data.Genre).split(', ').map((genre, index) => <li key={index} >{genre}</li>)}</ul>
-
-          <ul className='text-white '><span className='font-bold mr-4'>Awards:</span>{String(data.Awards).split(', ').map((award, index) => <li key={index} >{award}</li>)}</ul>
-
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Rated:</span>{data.Rated}
-          </p>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Runtime:</span>{data.Runtime}
-          </p>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Released:</span>{data.Released}
-          </p>
+          <Paragraph spanText='Rated'>{data.Rated}
+          </Paragraph>
+          <Paragraph spanText='Runtime'>
+            {data.Runtime}
+          </Paragraph>
+          <Paragraph spanText='Released'>{data.Released}
+          </Paragraph>
         </div>
         <div className=''>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Country:</span>{data.Country}
-          </p>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Language:</span>{data.Language}
-          </p>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Plot:</span>{data.Plot}
-          </p>
+          <TextToList spanText='Country' value={data.Country} />
 
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>MetaScore</span>
+          <Paragraph spanText='Language'>
+            {data.Language}
+          </Paragraph>
+          <Paragraph spanText='Plot'>
+            {data.Plot}
+          </Paragraph>
+          <Paragraph spanText='Metascore'>
             {data.Metascore}
-          </p>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>DVD:</span>{data.DVD}
-          </p>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>BoxOffice:</span>{data.BoxOffice}
-          </p>
+          </Paragraph>
+          <Paragraph spanText='DVD'>
+            {data.DVD}
+          </Paragraph>
+          <Paragraph spanText='BoxOffice'>
+            {data.BoxOffice}
+          </Paragraph>
           <ul className='text-white '><span className='font-bold mr-4'>Ratings:</span>{data.Ratings.map((ratings, index) => <li key={index} >{ratings.Source} - {ratings.Value}</li>)}</ul>
 
           <div className='flex flex-col gap-4'>
             <span className='font-bold mr-4 text-white'>IMBD Data:</span>
             <div className='flex gap-4'>
-              <p className='text-white flex flex-col'>
-                <span className='font-bold mr-4'>ID:</span>{data.imdbID}
-              </p>
-              <p className='text-white flex flex-col'>
-                <span className='font-bold mr-4'>Votes:</span>{data.imdbVotes}
-              </p>
-              <p className='text-white flex flex-col'>
-                <span className='font-bold mr-4'>Rating:</span>{data.imdbRating}
-              </p>
+              <Paragraph spanText='ID'>
+                {data.imdbID}
+              </Paragraph>
+              <Paragraph spanText="Votes">
+                {data.imdbVotes}
+              </Paragraph>
+              <Paragraph spanText="Ratins">
+                {data.imdbRating}
+              </Paragraph>
 
             </div>
           </div>
-          <p className='text-white flex flex-col'>
-            <span className='font-bold mr-4'>Website:</span>{data.Website}
-          </p>
+          <Paragraph spanText='Website'>
+            {data.Website}
+          </Paragraph>
         </div>
       </div>
-    </div>)
+    </div >)
 }
 
 export default DetailPanel
