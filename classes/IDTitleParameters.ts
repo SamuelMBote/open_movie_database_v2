@@ -31,13 +31,19 @@ export default class IDTitleParameters extends Parameters implements IIDTitlePar
     this._plot = value;
   }
   get type(): IIDTitleParameters['type'] {
-    return this._type;
+    if (this._type) {
+      return this._type;
+    } else { return null }
   }
   set type(value: IIDTitleParameters['type']) {
     this._type = value;
   }
   get y(): IIDTitleParameters['y'] {
-    return this._y;
+    if (this._y) {
+      return this._y;
+    } else {
+      return null
+    }
   }
   set y(value: IIDTitleParameters['y']) {
     this._y = value;
