@@ -11,7 +11,7 @@ import EType from "@/enums/ETypes";
 export default async function Home() {
   const search_parameters = new SearchParameters()
   search_parameters.s = 'Star Wars';
-  search_parameters.type = EType.MOVIE
+  search_parameters.type = EType.SERIES
   search_parameters.page = 2
   const data = await fetchAPI<Search>(search_parameters.parameters)
   if (data == null) {

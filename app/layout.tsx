@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { Noto_Sans, Playfair_Display } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { Toaster } from "sonner";
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' });
 
@@ -34,6 +35,8 @@ export default async function RootLayout({
         </main>
 
         <Footer />
+        <Toaster className="bg-amber-900" />
+
       </body>
     </html>
   );

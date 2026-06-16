@@ -1,5 +1,7 @@
 import ISearchParameters from "@/interfaces/Parameters/ISearchParameters";
 import Parameters from "./Parameters";
+import { SearchFormType } from "@/components/MainPanel/AsideNavSearch";
+import ESearchType from "@/enums/ESearchType";
 
 
 export default class SearchParameters extends Parameters implements ISearchParameters {
@@ -10,6 +12,7 @@ export default class SearchParameters extends Parameters implements ISearchParam
   private _r?: ISearchParameters['r'] = 'json';
   private _callback?: ISearchParameters['callback'];
   private _v?: ISearchParameters['v'] = 1;
+
 
   get s(): ISearchParameters['s'] {
     return this._s;
@@ -28,13 +31,21 @@ export default class SearchParameters extends Parameters implements ISearchParam
   }
 
   get type(): ISearchParameters['type'] {
-    return this._type;
+    if (this._type) {
+      return this._type;
+    } else {
+      return null
+    }
   }
   set type(value: ISearchParameters['type']) {
     this._type = value;
   }
   get y(): ISearchParameters['y'] {
-    return this._y;
+    if (this._y) {
+      return this._y;
+    } else {
+      return null
+    }
   }
   set y(value: ISearchParameters['y']) {
     this._y = value;

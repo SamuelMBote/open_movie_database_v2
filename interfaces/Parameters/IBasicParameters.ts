@@ -5,12 +5,12 @@ export default interface IBasicParameters {
  * 	Type of result to return.
  * @default '<empty>'
  */
-  type?: EType;
+  type: EType | null;
   /**
   * Year of release.
   * @default "<empty>"
   */
-  y?: number;
+  y: number | string | null;
   /**
   * The data type to return.
   * @default "json"

@@ -4,6 +4,8 @@ import Image from 'next/image'
 import React, { useEffect } from 'react'
 import { Skeleton } from '../ui/skeleton'
 import useFullMovie from '@/store/useFullMovie'
+import Paragraph from './paragraph'
+import TextToList from './text_to_list'
 
 type FullMovieData = {
   [K in keyof FullMovie as K extends 'extractObject' | 'object' ? never : K]: FullMovie[K]
@@ -12,20 +14,7 @@ type FullMovieData = {
 type DetailPanelProps = {
   data: FullMovieData
 }
-const Paragraph = ({ children, spanText }: React.PropsWithChildren & { spanText: string }) => {
-  if (!children) {
-    return null
-  }
-  return <p className='text-white flex flex-col'>
-    <span className='font-bold mr-4'>{spanText}:</span>
-    {children}
-  </p>
-}
-const TextToList = ({ spanText, value }: { spanText: string, value: string }) => {
-  if (!value) return null;
-  return <ul className='text-white '><span className='font-bold mr-4'>{spanText}:</span>{String(value).split(', ').map((data, index) => <li key={index} >{data}</li>)}</ul>
 
-}
 const DetailPanel = ({ data }: DetailPanelProps) => {
   const [hasError, setHasError] = React.useState(false)
   const { setMovieData, setActiveMovie } = useFullMovie()
