@@ -4,16 +4,27 @@ import { Field, FieldGroup } from '../../ui/field';
 import { Button } from '../../ui/button';
 import { XIcon } from 'lucide-react';
 import ISelectInputData from '@/interfaces/Data/ISelectInputData';
+import { Control, Controller, FieldValues } from 'react-hook-form';
+import { SearchFormType } from '@/components/MainPanel/AsideNavSearch';
+
 type SelectProps = {
   options: Array<ISelectInputData>
   label: string,
   placeholder: string,
+  name: keyof SearchFormType,
+  control: Control<SearchFormType>
 }
-const SelectInput = ({ options, placeholder, label }: SelectProps) => {
+const SelectInput = ({ name, control, options, placeholder, label }: SelectProps) => {
   return (
-    <FieldGroup className='w-full mb-2 flex flex-row gap-1'>
-      <Field className='w-10/12'>
-        <Select>
+
+    <Controller name={name} control={control} render={({ field, fieldState, formState }) => (
+
+      <FieldGroup className='w-full mb-2 flex flex-row gap-1'>
+        <Field className='w-10/12'><Select
+          name={field.name}
+          value={field.value ?? ''}
+          onValueChange={field.onChange}
+        >
           <SelectTrigger className=" bg-white rounded-xl p-2">
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
@@ -24,13 +35,18 @@ const SelectInput = ({ options, placeholder, label }: SelectProps) => {
             </SelectGroup>
           </SelectContent>
         </Select>
-      </Field>
-      <Field className='w-2/12'>
-        <Button variant="ghost" className='bg-white rounded-xl p-0'>
-          <XIcon />
-        </Button>
-      </Field>
-    </FieldGroup>
+        </Field>
+        <Field className='w-2/12'>
+          <Button onClick={() => field.onChange('')} variant="ghost" className='bg-white rounded-xl p-0'>
+            <XIcon />
+          </Button>
+        </Field>
+      </FieldGroup>
+
+    )} />
+
+
+
   )
 }
 
