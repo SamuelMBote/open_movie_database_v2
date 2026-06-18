@@ -1,19 +1,21 @@
 import ISearchParameters from "@/interfaces/Parameters/ISearchParameters";
 import Parameters from "./Parameters";
 import { SearchFormType } from "@/components/MainPanel/AsideNavSearch";
-import ESearchType from "@/enums/ESearchType";
-
-
 export default class SearchParameters extends Parameters implements ISearchParameters {
   private _s: ISearchParameters['s'] = '';
-  private _page?: ISearchParameters['page'];
-  private _type?: ISearchParameters['type'];
-  private _y?: ISearchParameters['y'];
+  private _page?: ISearchParameters['page'] = 1;
+  private _type?: ISearchParameters['type'] = null;
+  private _y?: ISearchParameters['y'] = null;
   private _r?: ISearchParameters['r'] = 'json';
   private _callback?: ISearchParameters['callback'];
-  private _v?: ISearchParameters['v'] = 1;
+  private _v?: ISearchParameters['v'];
 
-
+  constructor(object: SearchFormType) {
+    super();
+    this.s = object.search
+    this.y = object.year
+    this.type = object.type
+  }
   get s(): ISearchParameters['s'] {
     return this._s;
   }

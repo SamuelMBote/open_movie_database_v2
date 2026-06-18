@@ -9,17 +9,13 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import z from 'zod';
 import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import EType from '@/enums/ETypes'
-import ESearchType from '@/enums/ESearchType'
 import { toast } from 'sonner'
-import SearchParameters from '@/classes/SearchParameters'
-import IDTitleParameters from '@/classes/IDTitleParameters'
 import useSearchStore from '@/store/useSearchStore'
-import fetchAPI from '@/actions/fetchAPI'
 
 const SearchForm = z.object({
   search: z
     .string()
-    .min(3, "Bug title must be at least 5 characters.")
+    .min(3, "Bug title must be at least 3 characters.")
     .max(255, "Bug title must be at most 32 characters."),
   type: z.enum(EType).nullable(),
   year: z.string().nullable().refine((value) => {
@@ -31,56 +27,31 @@ const SearchForm = z.object({
 
   }, { message: `The year must be between ${minYear} and ${maxYear}` }),
 
-  searchType: z.enum(ESearchType)
 });
 
 export type SearchFormType = z.infer<typeof SearchForm>;
 const AsideNavSearch = () => {
-  const searchStore = useSearchStore()
+
+  const { parameters, setSearchParameters } = useSearchStore()
+
+
   const form = useForm<SearchFormType>({
     resolver: zodResolver(SearchForm),
     defaultValues: {
       search: "",
-      type: EType.MOVIE,
-      year: "",
-      searchType: ESearchType.FULL
+      type: null,
+      year: null,
     },
   })
-  function verifySearch(data: SearchFormType) {
-    if (!data) {
-      return null
-    }
-    if (data.searchType === ESearchType.FULL) {
-      const search = new SearchParameters()
-      search.s = data.search;
-      search.type = data.type
-      search.y = data.year
-      return search
-    } else if (data.searchType === ESearchType.BY_TITLE || data.searchType === ESearchType.BY_ID) {
-      const search = new IDTitleParameters()
-      if (data.searchType === ESearchType.BY_TITLE) {
-        search.t = data.search
-      }
-      if (data.searchType === ESearchType.BY_ID) {
-        search.i = data.search
-      }
-      search.type = data.type
-      search.y = data.year
-      return search
-    } else {
-      return null
-    }
-  }
 
-  const submitSearch: SubmitHandler<SearchFormType> = (data) => {
 
-    const verifiedSearch = verifySearch(data)
-    if (verifiedSearch) {
-      fetchAPI(verifiedSearch?.parameters)
-    }
+  const submitSearch: SubmitHandler<SearchFormType> = async (data) => {
+    console.log('valid', data)
+    setSearchParameters(data)
 
   }
   const invalidSearch: SubmitErrorHandler<SearchFormType> = (data) => {
+    console.log('invalid', data)
     Object.entries(data).forEach((error) => {
       const message = error[1].message
       toast(message)

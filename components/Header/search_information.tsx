@@ -6,7 +6,7 @@ type SearchInformationProps = { notFound?: boolean }
 
 const SearchInformation = ({ notFound }: SearchInformationProps) => {
   const { active_full_movie, movie } = useFullMovie();
-  const { searchString, searchType } = useSearchStore()
+  const { parameters } = useSearchStore()
   if (notFound) {
     return <div className='h-32 container mx-auto'>
 
@@ -25,25 +25,22 @@ const SearchInformation = ({ notFound }: SearchInformationProps) => {
     {!active_full_movie ? (<>
       <div className='flex items-center justify-center h-10'>
         <p>
-          Search: <span className='uppercase'>{searchType.text}</span>
+          Search: <span className="uppercase">{parameters.search}</span>
         </p>
-
       </div>
-      <div className='flex items-center justify-around h-20'>
-        <p>
-          Search: <span>{searchString}</span>
-        </p>
-        <p>
-          Year: <span>{'Ano'}</span>
-        </p>
-        <p>
-          Type: <span>{'Movie'}</span>
-        </p>
+      <div className='flex items-center justify-between gap-4 h-20'>
+        {parameters.year && <p>
+          Year: <span>{parameters.year}</span>
+        </p>}
+        {parameters.type && <p>
+          Type: <span className="uppercase">{parameters.type}</span>
+        </p>}
       </div>
     </>) : <>
       <div className='h-30 flex items-center justify-center'>
         <p className='text-3xl uppercase font-mono'>{movie.Title} <span>({movie.Year})</span></p>
-      </div></>}
-  </div>
+      </div></>
+    }
+  </div >
 }
 export default SearchInformation

@@ -37,7 +37,7 @@ const SelectInput = ({ name, control, options, placeholder, label }: SelectProps
         </Select>
         </Field>
         <Field className='w-2/12'>
-          <Button onClick={() => field.onChange('')} variant="ghost" className='bg-white rounded-xl p-0'>
+          <Button onClick={() => field.onChange(null)} variant="ghost" className='bg-white rounded-xl p-0'>
             <XIcon />
           </Button>
         </Field>
