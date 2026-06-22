@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import { Noto_Sans, Playfair_Display } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
+import { ThemeProvider } from "next-themes";
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' });
 
@@ -26,17 +27,18 @@ export default async function RootLayout({
       className={cn("antialiased", "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
     >
       <body className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1 p-2 flex">
+        <ThemeProvider attribute={'class'} defaultTheme="system" enableSystem disableTransitionOnChange>
+          <Header />
+          <main className="flex-1 p-2 flex">
 
-          {children}
+            {children}
 
 
-        </main>
+          </main>
 
-        <Footer />
-        <Toaster richColors />
-
+          <Footer />
+          <Toaster richColors />
+        </ThemeProvider>
       </body>
     </html>
   );
