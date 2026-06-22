@@ -1,27 +1,23 @@
 import FullMovie from "@/classes/FullMovie";
 import { create } from "zustand";
 
-type PublicFullMovie = {
-  [K in keyof FullMovie as K extends `_${string}` ? never : K]: FullMovie[K]
-}
 
 type ActionParameters = {
-  setMovieData: (object: Partial<PublicFullMovie>) => void
+  setMovieData: (object: FullMovie | null) => void
   setActiveMovie: (value: boolean) => void
 
 }
 
 type UseFullMovieState = {
   active_full_movie: boolean,
-  movie: Partial<PublicFullMovie>
+  movie: FullMovie | null
 } & ActionParameters
 
 const useFullMovie = create<UseFullMovieState>((set) => ({
-  movie: { Actors: "Samuel" },
+  movie: null,
   active_full_movie: false,
-  setMovieData: (object) =>
-    set({ movie: { ...object, Actors: object.Actors ?? 'padrao' } }),
 
+  setMovieData: (movie) => set({ movie }),
   setActiveMovie: (value) => set({ active_full_movie: value })
 }));
 
