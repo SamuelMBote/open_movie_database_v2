@@ -11,5 +11,5 @@ export default interface ISearchParameters extends IBasicParameters {
    * @default 1
    * @validate 1 <= page <= 100
    */
-  page?: number;
+  page: number;
 }

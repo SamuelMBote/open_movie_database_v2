@@ -15,15 +15,15 @@ export default interface IBasicParameters {
   * The data type to return.
   * @default "json"
   */
-  r?: 'json' | 'xml'
+  r: 'json' | 'xml'
   /**
  * 	JSONP callback name.
  * @default "<empty>"
  */
-  callback?: string;
+  callback: string | null;
   /**
    * 	API version (reserved for future use).
    * @default 1
    */
-  v?: number;
+  v: number | null;
 }
