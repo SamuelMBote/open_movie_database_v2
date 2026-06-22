@@ -1,18 +1,17 @@
-export default class ExtractObject {
-  protected extractObject<T extends object>(): { [K in keyof T]: T[K] } {
-    const result = {} as Partial<{ [K in keyof T]: T[K] }>;
+export default class ExtractObject<C> {
+  private extractObject<C>(): { [K in keyof C]: C[K] } {
+    const result = {} as Partial<{ [K in keyof C]: C[K] }>;
 
     Object.entries(this as Record<string, unknown>).forEach(([key, value]) => {
-      if (key.startsWith('_')) {
-        const publicKey = key.substring(1) as keyof T;
-        result[publicKey] = value as unknown as T[typeof publicKey];
-      }
+      const publicKey = key as keyof C;
+      result[publicKey] = value as unknown as C[typeof publicKey];
+
     });
 
-    return result as { [K in keyof T]: T[K] };
+    return result as { [K in keyof C]: C[K] };
   }
 
   get object() {
-    return this.extractObject<this>();
+    return this.extractObject<C>() as C;
   }
 }

@@ -1,29 +1,17 @@
 export default class Parameters {
-  private _parameters: URLSearchParams = new URLSearchParams();
 
   get parameters(): URLSearchParams {
-    Object.entries(this).forEach(([key, value]) => {
+    return Object.entries(this).reduce((acc, [key, value]) => {
       if (
-        key.startsWith("_") &&
-        key !== "_parameters" &&
+
+        key !== "parameters" &&
         value !== undefined &&
         value !== null &&
         (typeof value !== 'string' || value.trim() !== '')
       ) {
-        this.setParameterItem(
-          key.substring(1),
-          value
-        );
+        acc.append(key, value);
       }
-    });
-
-    return this._parameters
-  }
-
-
-
-  private setParameterItem(key: string, value: string) {
-
-    this._parameters.set(key, value)
+      return acc
+    }, new URLSearchParams());
   }
 }
