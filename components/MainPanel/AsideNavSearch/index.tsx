@@ -9,14 +9,14 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import z from 'zod';
 import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import EType from '@/enums/ETypes'
-import { toast } from 'sonner'
+import { toast, ToastClassnames } from 'sonner'
 import useSearchStore from '@/store/useSearchStore'
 
 const SearchForm = z.object({
   search: z
     .string()
-    .min(3, "Bug title must be at least 3 characters.")
-    .max(255, "Bug title must be at most 32 characters."),
+    .min(3, "Search must have at least 3 characters.")
+    .max(255, "Search must have at most 255 characters."),
   type: z.enum(EType).nullable(),
   year: z.string().nullable().refine((value) => {
     if (value) {
@@ -46,15 +46,14 @@ const AsideNavSearch = () => {
 
 
   const submitSearch: SubmitHandler<SearchFormType> = async (data) => {
-    console.log('valid', data)
     setSearchParameters(data)
 
   }
+
   const invalidSearch: SubmitErrorHandler<SearchFormType> = (data) => {
-    console.log('invalid', data)
     Object.entries(data).forEach((error) => {
       const message = error[1].message
-      toast(message)
+      toast.error(message, { description: 'Error!' })
     })
 
   }

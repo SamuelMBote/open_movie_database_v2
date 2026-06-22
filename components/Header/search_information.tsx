@@ -20,7 +20,7 @@ const SearchInformation = ({ notFound }: SearchInformationProps) => {
   }
   return <div className='h-32 container mx-auto'>
     <div className='h-fit container mx-auto p-2'>
-      {active_full_movie && <BreadCrumbDetail type={movie && movie.Type ? movie.Type : ''} title={movie && movie.Title ? movie.Title : ''} />}
+      {active_full_movie && <BreadCrumbDetail type={movie?.Type ?? ''} title={movie?.Title ?? ''} />}
     </div>
     {!active_full_movie ? (<>
       <div className='flex items-center justify-center h-10'>
@@ -38,7 +38,7 @@ const SearchInformation = ({ notFound }: SearchInformationProps) => {
       </div>
     </>) : <>
       <div className='h-30 flex items-center justify-center'>
-        <p className='text-3xl uppercase font-mono'>{movie.Title} <span>({movie.Year})</span></p>
+        <p className='text-3xl uppercase font-mono'>{movie?.Title} <span>({movie?.Year})</span></p>
       </div></>
     }
   </div >

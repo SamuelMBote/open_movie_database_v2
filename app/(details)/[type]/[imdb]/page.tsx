@@ -8,10 +8,7 @@ import { redirect } from 'next/navigation'
 type MetadataProps = {
   params: Promise<{ imdb: string }>
 }
-export async function generateMetadata(
-  { params }: MetadataProps,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
   const { imdb } = await params
 
   const movie_search = new IDTitleParameters()
@@ -32,16 +29,12 @@ export async function generateMetadata(
 }
 const PageDetail = async ({ params }: { params: Promise<{ imdb: string, type: string }> }) => {
   const { imdb } = await params
+
   const movie_search = new IDTitleParameters()
   movie_search.i = imdb
   movie_search.plot = 'full'
 
-  const apiResponse = await fetchAPI<FullMovie>(movie_search.parameters)
-  if (!apiResponse) {
-    redirect('/')
-  }
-
-  const fullMovie = apiResponse
+  const fullMovie = await fetchAPI<FullMovie>(movie_search.parameters)
 
   return (
     <DetailPanel data={fullMovie.object} />)

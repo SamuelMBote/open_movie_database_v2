@@ -9,9 +9,9 @@ export default function verifyResponse(response: unknown) {
       return null
 
     if ("Search" in response)
-      return new Search(response as ISearchResponse).object
+      return new Search(response as ISearchResponse)
     else
-      return new FullMovie(response as IIDTitleResponse).object;
+      return new FullMovie(response as IIDTitleResponse);
   } else {
     return null
   }

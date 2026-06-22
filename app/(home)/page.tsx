@@ -3,8 +3,10 @@ import fetchAPI from "@/actions/fetchAPI";
 import Search from "@/classes/Search";
 import SearchParameters from "@/classes/SearchParameters";
 import MainPanel from "@/components/MainPanel";
+import { SearchFormType } from "@/components/MainPanel/AsideNavSearch";
 import PagesControl from "@/components/PagesControl";
 import PosterComponent from "@/components/Poster";
+import fetchSearch from "@/functions/fetchSearch";
 import useSearchStore from "@/store/useSearchStore";
 import { useEffect, useEffectEvent } from "react";
 import { toast } from "sonner";
@@ -12,34 +14,18 @@ import { toast } from "sonner";
 
 export default function Home() {
   const { parameters, searchData, setSearchData } = useSearchStore()
-  const data = null;
+
   useEffect(() => {
-    async function getData() {
-      if (!parameters.search.trim()) return
-      const search_parameters = new SearchParameters(parameters);
-      try {
-        const response = await fetch('/api/search', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-          body: search_parameters.parameters.toString(),
-        });
-        const data = await response.json();
+    const getData = async () => {
+      const data = await fetchSearch(parameters)
+      if (data)
         setSearchData(data)
 
-      } catch (error) {
-        console.error(error)
-        if (error instanceof Error) {
-          toast(error.message, { description: 'Warning!' })
-        }
-      }
     }
     getData();
     return () => { }
   }, [parameters])
   useEffect(() => {
-    console.log(searchData)
   }, [searchData])
   return (
     <MainPanel>

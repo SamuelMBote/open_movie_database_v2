@@ -35,7 +35,7 @@ export default async function RootLayout({
         </main>
 
         <Footer />
-        <Toaster className="bg-amber-900" />
+        <Toaster richColors />
 
       </body>
     </html>
