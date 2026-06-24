@@ -1,5 +1,5 @@
 import React from 'react'
-import { ThemeToggle } from '../ThemeToggle'
+import ThemeToggle from '../ThemeToggle'
 
 const Footer = () => {
   return (
@@ -11,7 +11,7 @@ const Footer = () => {
         <p className="">Desenvolvido por Samuel MBote</p>
 
       </div>
-      <div className="flex items-center justify-center">
+      <div className="flex items-center justify-end-safe">
         <ThemeToggle />
       </div>
     </footer>
