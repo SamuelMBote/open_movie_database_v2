@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 
 import ETheme from "@/enums/ETheme"
 import ThemeIcon from "./theme_icon"
+import { useEffect } from "react"
 
 
 export default function ThemeToggle() {
@@ -18,9 +19,12 @@ export default function ThemeToggle() {
     setTheme(themes[nextIndex]);
   }
 
+  useEffect(() => {
+    toggleTheme()
+  }, [])
   return (
 
-    <Button title={`selected theme: ${theme}`} onClick={() => toggleTheme()} variant="outline" size="icon" className="rounded-full">
+    <Button onClick={() => toggleTheme()} variant="outline" size="icon" className="rounded-full">
       <ThemeIcon theme={theme} />
     </Button>
 

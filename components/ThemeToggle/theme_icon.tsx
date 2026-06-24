@@ -11,7 +11,7 @@ const ThemeIcon = ({ theme }: { theme?: string }): React.JSX.Element => {
       return <Laptop className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
 
     default:
-      return <></>
+      return <Laptop className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
   }
 }
 export default ThemeIcon

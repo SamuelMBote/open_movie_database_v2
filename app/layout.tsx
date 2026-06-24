@@ -24,7 +24,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("antialiased", "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
+      className={cn("antialiased", "font-sans", notoSans.variable, playfairDisplayHeading.variable)
+      }
+      suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col">
         <ThemeProvider attribute={'class'} defaultTheme="system" enableSystem disableTransitionOnChange>
