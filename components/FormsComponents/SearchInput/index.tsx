@@ -15,7 +15,7 @@ const SearchInput = ({ name, control }: SearchInputProps) => {
   return (
     <Controller name={name} control={control} render={({ field, }) => (
       <InputGroup className="w-full mb-2 bg-white rounded-xl p-2">
-        <InputGroupInput placeholder='Search...'
+        <InputGroupInput placeholder='Search...' className='dark:text-black'
           {...field}
           value={field.value ?? ''}
         />

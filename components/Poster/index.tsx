@@ -6,10 +6,7 @@ import { Skeleton } from '../ui/skeleton'
 import { useRouter } from 'next/navigation'
 import { Spinner } from '../ui/spinner'
 import fetchFullMovie from '@/functions/fetchFullMovie'
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '../ui/carousel'
-import { Card, CardContent } from '../ui/card'
 import useHoverDelay from '@/hooks/useHoverDelay'
-import Autoplay from 'embla-carousel-autoplay'
 
 
 
@@ -73,7 +70,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
         <div className="absolute inset-0 flex flex-col items-center-safe justify-center-safe p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 w-full h-full">
           <p className='text-white'>{Title}</p>
           {loadingPlot && <Spinner className='text-white' />}
-          {shortPlot && <p className='text-white'>{shortPlot}</p>}
+          {shortPlot && shortPlot.split('. ').map((chunk, index) => <p key={index}>{chunk.trim()}</p>)}
         </div></>)}
 
     </article>

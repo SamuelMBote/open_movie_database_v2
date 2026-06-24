@@ -30,12 +30,8 @@ export default async function RootLayout({
         <ThemeProvider attribute={'class'} defaultTheme="system" enableSystem disableTransitionOnChange>
           <Header />
           <main className="flex-1 p-2 flex">
-
             {children}
-
-
           </main>
-
           <Footer />
           <Toaster richColors />
         </ThemeProvider>
