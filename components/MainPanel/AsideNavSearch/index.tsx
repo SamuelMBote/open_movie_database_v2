@@ -9,7 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import z from 'zod';
 import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form'
 import EType from '@/enums/ETypes'
-import { toast, ToastClassnames } from 'sonner'
+import { toast } from 'sonner'
 import useSearchStore from '@/store/useSearchStore'
 
 const SearchForm = z.object({
@@ -32,7 +32,7 @@ const SearchForm = z.object({
 export type SearchFormType = z.infer<typeof SearchForm>;
 const AsideNavSearch = () => {
 
-  const { parameters, setSearchParameters } = useSearchStore()
+  const { setSearchParameters } = useSearchStore()
 
 
   const form = useForm<SearchFormType>({

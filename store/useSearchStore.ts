@@ -10,7 +10,7 @@ type SetSearchAction = {
   setSearchParameters: (object: SearchFormType) => void
   setSearchData: (object: Search | null) => void
 }
-const useSearchStore = create<SearchData & SetSearchAction>((set, get) => ({
+const useSearchStore = create<SearchData & SetSearchAction>((set) => ({
   parameters: {
     search: '',
     type: null,

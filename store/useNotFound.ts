@@ -1,4 +1,3 @@
-import FullMovie from "@/classes/FullMovie";
 import { create } from "zustand";
 type NotFound = {
   active: boolean,

@@ -1,10 +1,9 @@
-import React from 'react'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '../../ui/select';
 import { Field, FieldGroup } from '../../ui/field';
 import { Button } from '../../ui/button';
 import { XIcon } from 'lucide-react';
 import ISelectInputData from '@/interfaces/Data/ISelectInputData';
-import { Control, Controller, FieldValues } from 'react-hook-form';
+import { Control, Controller } from 'react-hook-form';
 import { SearchFormType } from '@/components/MainPanel/AsideNavSearch';
 
 type SelectProps = {
@@ -17,7 +16,7 @@ type SelectProps = {
 const SelectInput = ({ name, control, options, placeholder, label }: SelectProps) => {
   return (
 
-    <Controller name={name} control={control} render={({ field, fieldState, formState }) => (
+    <Controller name={name} control={control} render={({ field }) => (
 
       <FieldGroup className='w-full mb-2 flex flex-row gap-1'>
         <Field className='w-10/12'><Select

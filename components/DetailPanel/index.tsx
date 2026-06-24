@@ -32,7 +32,7 @@ const DetailPanel = ({ data }: DetailPanelProps) => {
     <div className='grid grid-cols-1 xl:grid-cols-3 gap-4'>
 
       <div className='aspect-9/16 w-full max-w-sm mx-auto my-auto flex xl:flex-col items-center justify-center'>
-        {hasError && <Skeleton className={` w-full h-full   rounded-2xl bg-gray-400`} />}
+        {hasError && <Skeleton className={` w-full h-full rounded-2xl bg-gray-400`} />}
         <Image
           width={720}
           height={1280}

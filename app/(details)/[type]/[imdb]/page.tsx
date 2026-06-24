@@ -3,8 +3,7 @@ import fetchAPI from '@/actions/fetchAPI'
 import FullMovie from '@/classes/FullMovie'
 import IDTitleParameters from '@/classes/IDTitleParameters'
 import DetailPanel from '@/components/DetailPanel'
-import { Metadata, ResolvingMetadata } from 'next'
-import { redirect } from 'next/navigation'
+import { Metadata } from 'next'
 type MetadataProps = {
   params: Promise<{ imdb: string }>
 }
