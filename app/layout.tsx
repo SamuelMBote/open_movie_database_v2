@@ -31,7 +31,7 @@ export default async function RootLayout({
       <body className="min-h-screen flex flex-col">
         <ThemeProvider attribute={'class'} defaultTheme="system" enableSystem disableTransitionOnChange>
           <Header />
-          <main className="flex-1 p-2 flex">
+          <main className="flex-1 flex p-2 lg:p-0">
             {children}
           </main>
           <Footer />

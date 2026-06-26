@@ -7,11 +7,11 @@ import { useRouter } from 'next/navigation'
 import fetchFullMovie from '@/functions/fetchFullMovie'
 import useHoverDelay from '@/hooks/useHoverDelay'
 import MovieCredits from './movie_credits'
+import useValidURL from '@/hooks/useValidURL'
 
 
 
 const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => {
-  const [hasError, setHasError] = React.useState(false)
   const [loadedImage, setLoadedImage] = React.useState(false)
   const [loadingPlot, setLoadingPlot] = React.useState(false)
   const [shortPlot, setShortPlot] = React.useState<string | null>(null)
@@ -19,13 +19,14 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
   const router = useRouter()
   const hasLoadedPlot = useRef(false);
   const mounted = useRef(true);
-
+  const { url, urlError, setURLError } = useValidURL(Poster)
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
     };
   }, []);
+
 
   const loadPlot = React.useCallback(async () => {
     if (hasLoadedPlot.current) return;
@@ -61,31 +62,38 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
 
 
   const skeletonStyle = {
-    minWidth: '100%', minHeight: '350px',
+    minHeight: '375px',
+    maxHeight: '375px',
     width: '100%',
     height: '100%'
   }
+  const articleStyle = {
+    maxHeight: '375px',
+    width: '100%',
+    height: '100%'
+  }
+
   return (
-    <article onClick={goTo} {...hoverEvents} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
-      {hasError ? (<>
+    <article onClick={goTo} {...hoverEvents} style={articleStyle} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
+      {urlError ? (<>
         <Skeleton style={skeletonStyle} className="w-full h-full bg-gray-400 object-cover"
         />
 
-        <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={hasError} />
+        <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={urlError} />
       </>) : (<>
-        <Skeleton style={skeletonStyle} className={`w-full h-full bg-gray-400 object-cover ${loadedImage ? 'hidden' : 'block'}`}
+        <Skeleton style={skeletonStyle} className={`w-full bg-gray-400 object-cover ${loadedImage ? 'hidden' : 'block'}`}
         />
-        <Image
+        {url && <Image
           loading="eager"
-          width={300}
-          height={300}
+          width={720}
+          height={1280}
           alt={Title}
-          src={Poster}
-          onError={() => { setHasError(true) }}
+          src={url?.href ?? ''}
+          onError={() => { setURLError(true) }}
           onLoad={() => setLoadedImage(true)}
-          className={`w-full h-full object-cover transition-transform duration-200 group-hover:scale-105 ${loadedImage ? 'opacity-100' : 'opacity-0'} transition `}
-        />
-        <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={hasError} />
+          className={`w-full h-full object-contain transition-transform duration-200 group-hover:scale-105 ${loadedImage ? 'opacity-100' : 'opacity-0'} transition `}
+        />}
+        <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={urlError} />
 
       </>)}
 

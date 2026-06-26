@@ -8,7 +8,7 @@ const SearchInformation = ({ notFound }: SearchInformationProps) => {
   const { active_full_movie, movie } = useFullMovie();
   const { parameters } = useSearchStore()
   if (notFound) {
-    return <div className='h-32 container mx-auto'>
+    return <div className='h-32 container mx-auto p-2'>
 
       <div className='h-30 flex items-center justify-center'>
         <div className='flex flex-col items-center'>
@@ -18,8 +18,8 @@ const SearchInformation = ({ notFound }: SearchInformationProps) => {
       </div>
     </div>
   }
-  return <div className='h-32 container mx-auto'>
-    <div className='h-fit container mx-auto p-2'>
+  return <div className='h-32 container mx-auto p-2'>
+    <div className='h-fit container mx-auto'>
       {active_full_movie && <BreadCrumbDetail type={movie?.Type ?? ''} title={movie?.Title ?? ''} />}
     </div>
     {!active_full_movie ? (<>
@@ -28,7 +28,7 @@ const SearchInformation = ({ notFound }: SearchInformationProps) => {
           Search: <span className="uppercase">{parameters.search}</span>
         </p>
       </div>
-      <div className='flex items-center justify-between gap-4 h-20'>
+      <div className='flex items-center justify-center gap-4 h-20'>
         {parameters.year && <p>
           Year: <span>{parameters.year}</span>
         </p>}
