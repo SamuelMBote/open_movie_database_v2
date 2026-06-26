@@ -9,15 +9,19 @@ type SearchData = {
 type SetSearchAction = {
   setSearchParameters: (object: SearchFormType) => void
   setSearchData: (object: Search | null) => void
+  setPage: (page: number) => void
 }
 const useSearchStore = create<SearchData & SetSearchAction>((set) => ({
   parameters: {
     search: '',
     type: null,
     year: null,
+    page: 1
   },
   searchData: null,
   setSearchData: (object) => set(() => ({ searchData: object })),
-  setSearchParameters: (parameters) => set(() => ({ parameters }))
+  setSearchParameters: (parameters) => set(() => ({ parameters })),
+  setPage: (page) => set((state) => ({ parameters: { ...state.parameters, page: page } }))
+
 }))
 export default useSearchStore
