@@ -1,6 +1,5 @@
 import Search from "@/classes/Search";
 import SearchParameters from "@/classes/SearchParameters";
-import { SearchFormType } from "@/components/MainPanel/AsideNavSearch";
 import { toast } from "sonner";
 
 export default async function fetchSearch(parameters: SearchParameters): Promise<Search | null> {
