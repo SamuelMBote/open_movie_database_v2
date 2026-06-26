@@ -26,13 +26,13 @@ const SearchForm = z.object({
     }
 
   }, { message: `The year must be between ${minYear} and ${maxYear}` }),
-
+  page: z.number().nullable(),
 });
 
 export type SearchFormType = z.infer<typeof SearchForm>;
 const AsideNavSearch = () => {
 
-  const { setSearchParameters } = useSearchStore()
+  const { parameters, setSearchParameters } = useSearchStore()
 
 
   const form = useForm<SearchFormType>({
@@ -41,6 +41,7 @@ const AsideNavSearch = () => {
       search: "",
       type: null,
       year: null,
+      page: parameters.page
     },
   })
 
@@ -52,8 +53,9 @@ const AsideNavSearch = () => {
 
   const invalidSearch: SubmitErrorHandler<SearchFormType> = (data) => {
     Object.entries(data).forEach((error) => {
+      console.log(error)
       const message = error[1].message
-      toast.error(message, { description: 'Error!' })
+      toast.error(message, { description: `Field: ${error[0].toString().toUpperCase()}` })
     })
 
   }
