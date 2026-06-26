@@ -9,7 +9,12 @@ export async function POST(request: Request) {
 
     return Response.json({ message: 'OK', data: data }, { status: 200 });
   } catch (error) {
-    return Response.json({ error, message: 'FAIL', data: null }, { status: 422 });
+    let errorMessage = null
+    if (error instanceof Error) {
+      errorMessage = error.message
+    }
+
+    return Response.json({ error: errorMessage, message: 'FAIL', data: null }, { status: 422 });
 
   }
 
