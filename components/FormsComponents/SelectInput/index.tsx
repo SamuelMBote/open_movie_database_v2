@@ -22,7 +22,7 @@ const SelectInput = ({ name, control, options, placeholder, label }: SelectProps
         <Field className='w-10/12'><Select
 
           name={field.name}
-          value={field.value ?? ''}
+          value={String(field.value) ?? ''}
           onValueChange={field.onChange}
         >
           <SelectTrigger className=" bg-white rounded-xl p-2 dark:text-black">
