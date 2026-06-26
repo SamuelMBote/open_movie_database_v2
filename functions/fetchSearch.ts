@@ -3,9 +3,8 @@ import SearchParameters from "@/classes/SearchParameters";
 import { SearchFormType } from "@/components/MainPanel/AsideNavSearch";
 import { toast } from "sonner";
 
-export default async function fetchSearch(parameters: SearchFormType): Promise<Search | null> {
-  if (!parameters.search.trim()) return null
-  const search_parameters = new SearchParameters(parameters);
+export default async function fetchSearch(parameters: SearchParameters): Promise<Search | null> {
+
 
   try {
     const response = await fetch('/api/search', {
@@ -13,7 +12,7 @@ export default async function fetchSearch(parameters: SearchFormType): Promise<S
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
-      body: search_parameters.parameters.toString(),
+      body: parameters.parameters.toString(),
     });
     if (!response.ok) {
       throw new Error('Erro na requisicao')
