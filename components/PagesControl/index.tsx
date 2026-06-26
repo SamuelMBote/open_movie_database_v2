@@ -3,6 +3,7 @@ import React from 'react'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '../ui/pagination'
 import countPages from '@/functions/countPages'
 import range from '@/functions/range'
+import useSearchStore from '@/store/useSearchStore'
 type PagesControlProps = {
   totalResults: string | number,
   currentPage: number
@@ -51,13 +52,22 @@ const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
 
     return range(1, pages)
   }, [pages, currentPage, siblingCount])
+  const { parameters, setPage } = useSearchStore()
 
   return (
-    <nav className="bg-white m-2 p-2 rounded-xl">
+    <nav className=" dark:bg-transparent m-2 p-2 rounded-xl">
       <Pagination>
         <PaginationContent>
           <PaginationItem>
-            <PaginationPrevious href="#" />
+            <PaginationPrevious href={'#'} onClick={(event) => {
+              event.stopPropagation()
+              event.preventDefault()
+              if (!(currentPage > 1)) {
+                return
+              }
+              setPage(currentPage - 1)
+
+            }} />
           </PaginationItem>
 
           {paginationRange.map((pageNumber, index) =>
@@ -68,9 +78,14 @@ const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
             ) : (
               <PaginationItem key={pageNumber}>
                 <PaginationLink
-                  isActive={pageNumber === currentPage}
+                  isActive={pageNumber === parameters.page}
                   href={`/page/${pageNumber}`} // ajuste conforme sua navegação
-                  onClick={() => console.log(pageNumber)}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    event.preventDefault()
+                    setPage(pageNumber)
+                    console.log(pageNumber)
+                  }}
                 >
                   {pageNumber}
                 </PaginationLink>
@@ -79,7 +94,15 @@ const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
           )}
 
           <PaginationItem>
-            <PaginationNext href="#" />
+            <PaginationNext href="#" onClick={(event) => {
+              event.stopPropagation()
+              event.preventDefault()
+              if (currentPage === pages) {
+                return
+              }
+              setPage(currentPage + 1)
+
+            }} />
           </PaginationItem>
         </PaginationContent>
       </Pagination>
