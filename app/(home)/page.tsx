@@ -41,6 +41,8 @@ export default function Home() {
       const totalPages = countPages(totalResults)
       if (totalResults > 10 && nextPage && nextPage !== (totalPages + 1)) {
         getNextPageData(nextPage)
+      } else {
+        setSearchData(data)
       }
     }
   }, [data])
