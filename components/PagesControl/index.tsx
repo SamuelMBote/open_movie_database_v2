@@ -4,6 +4,7 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 import countPages from '@/functions/countPages'
 import range from '@/functions/range'
 import useSearchStore from '@/store/useSearchStore'
+import { ChevronFirstIcon, ChevronLastIcon } from 'lucide-react'
 type PagesControlProps = {
   totalResults: string | number,
   currentPage: number
@@ -53,65 +54,85 @@ const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
     return range(1, pages)
   }, [pages, currentPage, siblingCount])
   const { parameters, setPage } = useSearchStore()
+  const previousPage = (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    event.stopPropagation()
+    event.preventDefault()
+    if (!(currentPage > 1)) {
+      return
+    }
+    setPage(currentPage - 1)
 
+  }
+  const nextPage = (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    event.stopPropagation()
+    event.preventDefault()
+    if (currentPage === pages) {
+      return
+    }
+    setPage(currentPage + 1)
+  }
+
+  const goToPage = (event: React.MouseEvent<HTMLAnchorElement, MouseEvent>, page: number) => {
+    event.stopPropagation()
+    event.preventDefault()
+    setPage(page)
+  }
   return (
-    <nav className=" dark:bg-transparent m-2 p-2 rounded-xl">
+    <nav className="bg-transparent m-2 p-2 rounded-xl">
       <Pagination>
-        <PaginationContent>
+        <PaginationContent className='flex max-md:flex-col items-center justify-center'>
+          <PaginationItem>
+            <PaginationLink
+              className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
+              href={'#'}
+              onClick={(event) => goToPage(event, 1)}
+            >
+              <ChevronFirstIcon />
+            </PaginationLink>
+          </PaginationItem>
           <PaginationItem>
             <PaginationPrevious
               className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
-              href={'#'} onClick={(event) => {
-                event.stopPropagation()
-                event.preventDefault()
-                if (!(currentPage > 1)) {
-                  return
-                }
-                setPage(currentPage - 1)
-
-              }} />
+              href={'#'} onClick={previousPage} />
           </PaginationItem>
 
-          {paginationRange.map((pageNumber, index) =>
-            pageNumber === DOTS ? (
-              <PaginationItem key={`${pageNumber}-${index}`}>
-                <PaginationEllipsis
-                  className='text-gold-200'
+          <div className='flex'>
+            {paginationRange.map((pageNumber, index) =>
+              pageNumber === DOTS ? (
+                <PaginationItem key={`${pageNumber}-${index}`}>
+                  <PaginationEllipsis
+                    className='text-gold-200'
 
-                />
-              </PaginationItem>
-            ) : (
-              <PaginationItem key={pageNumber}>
-                <PaginationLink
-                  className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
-                  isActive={pageNumber === parameters.page}
-                  href={`/page/${pageNumber}`} // ajuste conforme sua navegação
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    event.preventDefault()
-                    setPage(pageNumber)
-                    console.log(pageNumber)
-                  }}
-                >
-                  {pageNumber}
-                </PaginationLink>
-              </PaginationItem>
-            ),
-          )}
+                  />
+                </PaginationItem>
+              ) : (
+                <PaginationItem key={pageNumber}>
+                  <PaginationLink
+                    className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
+                    isActive={pageNumber === parameters.page}
+                    href={`/page/${pageNumber}`} // ajuste conforme sua navegação
+                    onClick={(event) => goToPage(event, pageNumber)}
+                  >
+                    {pageNumber}
+                  </PaginationLink>
+                </PaginationItem>
+              ),
+            )}
+          </div>
 
           <PaginationItem>
             <PaginationNext
               className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
               href="#"
-              onClick={(event) => {
-                event.stopPropagation()
-                event.preventDefault()
-                if (currentPage === pages) {
-                  return
-                }
-                setPage(currentPage + 1)
-
-              }} />
+              onClick={nextPage} />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLink className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
+              href={'#'}
+              onClick={(event) => goToPage(event, pages)}
+            >
+              <ChevronLastIcon />
+            </PaginationLink>
           </PaginationItem>
         </PaginationContent>
       </Pagination>

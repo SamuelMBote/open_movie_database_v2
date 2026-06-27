@@ -92,7 +92,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
 
   const hasError = urlError || imageError
   return (
-    <article onClick={goTo} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} onTouchEnd={onTouchEnd} style={articleStyle} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
+    <article onClick={goTo} title='1 clik to Plot, 2 clicks to Full Movie Data' onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} onTouchEnd={onTouchEnd} style={articleStyle} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
       {(!loadedImage || hasError) &&
         <Skeleton style={skeletonStyle} className="w-full h-full bg-ocean-200 object-cover" />
       }
