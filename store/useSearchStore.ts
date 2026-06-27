@@ -21,7 +21,10 @@ const useSearchStore = create<SearchData & SetSearchAction>((set) => ({
   searchData: null,
   setSearchData: (object) => set(() => ({ searchData: object })),
   setSearchParameters: (parameters) => set(() => ({ parameters })),
-  setPage: (page) => set((state) => ({ parameters: { ...state.parameters, page: page } }))
+  setPage: (page) => set((state) => {
+    if (state.parameters.page === page) return state
+    return { parameters: { ...state.parameters, page: page } }
+  })
 
 }))
 export default useSearchStore

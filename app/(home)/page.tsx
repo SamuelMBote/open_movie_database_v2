@@ -56,7 +56,7 @@ export default function Home() {
 
   return (
     <MainPanel>
-      {loading && <div className="container mx-auto flex items-center justify-center w-full h-full">
+      {(loading || nextPageLoading) && <div className="container mx-auto flex items-center justify-center w-full h-full">
         <Spinner className="size-20 text-white text-center" />
       </div>
       }

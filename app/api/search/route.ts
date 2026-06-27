@@ -6,7 +6,8 @@ export async function POST(request: Request) {
   try {
     const body = await request.text();
     const params = new URLSearchParams(body);
-    const data = await fetchAPI<Search>(params)
+    const signal = request.signal
+    const data = await fetchAPI<Search>(params, signal)
 
     return Response.json({ message: 'OK', data: data }, { status: 200 });
   } catch (error) {

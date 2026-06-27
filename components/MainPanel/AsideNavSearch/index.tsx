@@ -16,7 +16,7 @@ const SearchForm = z.object({
   search: z
     .string()
     .min(3, "Search must have at least 3 characters.")
-    .max(255, "Search must have at most 255 characters."),
+    .max(255, "Search must have at most 255 characters.").trim(),
   type: z.enum(EType).nullable(),
   year: z.string().nullable().refine((value) => {
     if (value) {
