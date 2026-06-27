@@ -48,14 +48,17 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
     router.prefetch(`/${Type}/${imdbID}`);
   }, [router, Type, imdbID]);
 
-  const hoverEvents = useHoverDelay(() => {
+  const { onMouseEnter, onMouseLeave, onTouchEnd, blockTouchClick, showOverlay } = useHoverDelay(() => {
     prefetchRoute();
-    loadPlot()
+    loadPlot();
   }, 3000);
 
 
   const goTo = () => {
     if (navigating) return;
+
+    // Block the synthetic click fired right after the 1st touchend
+    if (blockTouchClick()) return;
 
     setNavigating(true);
     router.push(`/${Type}/${imdbID}`);
@@ -77,7 +80,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
 
   const hasError = urlError || imageError
   return (
-    <article onClick={goTo} {...hoverEvents} style={articleStyle} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
+    <article onClick={goTo} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} onTouchEnd={onTouchEnd} style={articleStyle} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
       {(!loadedImage || hasError) &&
         <Skeleton style={skeletonStyle} className="w-full h-full bg-ocean-200 object-cover" />
       }
@@ -91,7 +94,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
         onLoad={() => setLoadedImage(true)}
         className={`w-full h-full object-contain transition-transform duration-200 group-hover:scale-105 ${loadedImage ? 'opacity-100' : 'opacity-0'} transition `}
       />}
-      <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={hasError} />
+      <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={hasError} isActive={showOverlay} />
     </article>
   )
 }

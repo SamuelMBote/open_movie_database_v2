@@ -28,7 +28,7 @@ export default async function RootLayout({
       }
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col dark:bg-ocean-300">
+      <body className="min-h-screen flex flex-col bg-white dark:bg-ocean-300">
         <ThemeProvider attribute={'class'} defaultTheme="system" enableSystem disableTransitionOnChange>
           <Header />
           <main className="flex-1 flex p-2 lg:p-0">
