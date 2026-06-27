@@ -11,7 +11,6 @@ export default async function fetchAPI<T extends Search | FullMovie>(
 ): Promise<T> {
   const url =
     `${api_data_url}?apikey=${process.env.API_KEY}&${parameters_url.toString()}`;
-  console.log(url)
   try {
     const controller = new AbortController();
 
