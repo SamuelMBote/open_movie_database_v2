@@ -4,10 +4,12 @@ import Image from 'next/image'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Skeleton } from '../ui/skeleton'
 import { useRouter } from 'next/navigation'
-import fetchFullMovie from '@/functions/fetchFullMovie'
 import useHoverDelay from '@/hooks/useHoverDelay'
 import MovieCredits from './movie_credits'
 import useValidURL from '@/hooks/useValidURL'
+import IDTitleParameters from '@/classes/IDTitleParameters'
+import useFetch from '@/hooks/useFetch'
+import FullMovie from '@/classes/FullMovie'
 
 
 
@@ -17,6 +19,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
   const [loadingPlot, setLoadingPlot] = useState(false)
   const [shortPlot, setShortPlot] = useState<string | null>(null)
   const [navigating, setNavigating] = useState(false);
+  const { data, fetchData } = useFetch<FullMovie>()
   const router = useRouter()
   const hasLoadedPlot = useRef(false);
   const mounted = useRef(true);
@@ -33,16 +36,26 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
     if (hasLoadedPlot.current) return;
     setLoadingPlot(true);
     try {
-      const data = await fetchFullMovie(imdbID, 'short');
-
-      setShortPlot(data?.Plot ?? null);
-
+      if (!imdbID) return null
+      const search_parameters = new IDTitleParameters();
+      search_parameters.i = imdbID
+      search_parameters.plot = 'short'
+      await fetchData('/api/movie', search_parameters.parameters);
       hasLoadedPlot.current = true;
-
     } finally {
       setLoadingPlot(false);
     }
   }, [imdbID]);
+
+
+  useEffect(() => {
+    const setPlot = () => {
+      setShortPlot(data?.Plot || null)
+    }
+    if (data) {
+      setPlot()
+    }
+  }, [data])
 
   const prefetchRoute = useCallback(() => {
     router.prefetch(`/${Type}/${imdbID}`);
@@ -76,7 +89,6 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
     width: '100%',
     height: '100%'
   }
-
 
   const hasError = urlError || imageError
   return (
