@@ -3,7 +3,7 @@ const Paragraph = ({ children, spanText }: React.PropsWithChildren & { spanText:
     return null
   }
   return <p className='text-white flex flex-col'>
-    <span className='font-bold mr-4'>{spanText}:</span>
+    <span className='font-bold mr-4 text-gold-200'>{spanText}:</span>
     {children}
   </p>
 }

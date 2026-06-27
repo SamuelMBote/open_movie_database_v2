@@ -35,7 +35,7 @@ export default function ThemeToggle() {
 
   return (
 
-    <Button onClick={() => toggleTheme()} variant="outline" size="icon" className="rounded-full">
+    <Button onClick={() => toggleTheme()} variant="outline" size="icon" className="rounded-full bg-gold-200 hover:bg-gold-100 dark:hover:bg-gold-100 dark:hover:text-ocean-300 text-ocean-400">
       <ThemeIcon theme={theme} />
     </Button>
 

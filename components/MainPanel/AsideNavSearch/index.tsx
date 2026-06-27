@@ -53,7 +53,6 @@ const AsideNavSearch = () => {
 
   const invalidSearch: SubmitErrorHandler<SearchFormType> = (data) => {
     Object.entries(data).forEach((error) => {
-      console.log(error)
       const message = error[1].message
       toast.error(message, { description: `Field: ${error[0].toString().toUpperCase()}` })
     })

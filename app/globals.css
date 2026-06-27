@@ -5,6 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-ocean-100: #37596e;
+  --color-ocean-200: #2b4d6b;
+  --color-ocean-300: #1d3052;
+  --color-ocean-400: #1b1e3e;
+  --color-gold-100: #fad493;
+  --color-gold-200: #e3c170;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);

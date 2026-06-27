@@ -1,7 +1,7 @@
 'use client'
 import IPoster from '@/interfaces/Data/IPoster'
 import Image from 'next/image'
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Skeleton } from '../ui/skeleton'
 import { useRouter } from 'next/navigation'
 import fetchFullMovie from '@/functions/fetchFullMovie'
@@ -12,14 +12,15 @@ import useValidURL from '@/hooks/useValidURL'
 
 
 const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => {
-  const [loadedImage, setLoadedImage] = React.useState(false)
-  const [loadingPlot, setLoadingPlot] = React.useState(false)
-  const [shortPlot, setShortPlot] = React.useState<string | null>(null)
-  const [navigating, setNavigating] = React.useState(false);
+  const [loadedImage, setLoadedImage] = useState(false)
+  const [imageError, setImageError] = useState(false)
+  const [loadingPlot, setLoadingPlot] = useState(false)
+  const [shortPlot, setShortPlot] = useState<string | null>(null)
+  const [navigating, setNavigating] = useState(false);
   const router = useRouter()
   const hasLoadedPlot = useRef(false);
   const mounted = useRef(true);
-  const { url, urlError, setURLError } = useValidURL(Poster)
+  const { url, urlError } = useValidURL(Poster)
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -28,7 +29,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
   }, []);
 
 
-  const loadPlot = React.useCallback(async () => {
+  const loadPlot = useCallback(async () => {
     if (hasLoadedPlot.current) return;
     setLoadingPlot(true);
     try {
@@ -43,7 +44,7 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
     }
   }, [imdbID]);
 
-  const prefetchRoute = React.useCallback(() => {
+  const prefetchRoute = useCallback(() => {
     router.prefetch(`/${Type}/${imdbID}`);
   }, [router, Type, imdbID]);
 
@@ -73,30 +74,24 @@ const PosterComponent: React.FC<IPoster> = ({ Title, Poster, imdbID, Type }) => 
     height: '100%'
   }
 
+
+  const hasError = urlError || imageError
   return (
     <article onClick={goTo} {...hoverEvents} style={articleStyle} className="relative overflow-hidden rounded-xl group pointer-events-auto cursor-pointer">
-      {urlError ? (<>
-        <Skeleton style={skeletonStyle} className="w-full h-full bg-gray-400 object-cover"
-        />
-
-        <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={urlError} />
-      </>) : (<>
-        <Skeleton style={skeletonStyle} className={`w-full bg-gray-400 object-cover ${loadedImage ? 'hidden' : 'block'}`}
-        />
-        {url && <Image
-          loading="eager"
-          width={720}
-          height={1280}
-          alt={Title}
-          src={url?.href ?? ''}
-          onError={() => { setURLError(true) }}
-          onLoad={() => setLoadedImage(true)}
-          className={`w-full h-full object-contain transition-transform duration-200 group-hover:scale-105 ${loadedImage ? 'opacity-100' : 'opacity-0'} transition `}
-        />}
-        <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={urlError} />
-
-      </>)}
-
+      {(!loadedImage || hasError) &&
+        <Skeleton style={skeletonStyle} className="w-full h-full bg-ocean-200 object-cover" />
+      }
+      {url && <Image
+        loading="eager"
+        width={720}
+        height={1280}
+        alt={Title}
+        src={url?.href ?? ''}
+        onError={() => { setImageError(true) }}
+        onLoad={() => setLoadedImage(true)}
+        className={`w-full h-full object-contain transition-transform duration-200 group-hover:scale-105 ${loadedImage ? 'opacity-100' : 'opacity-0'} transition `}
+      />}
+      <MovieCredits loading={loadingPlot} Title={Title} Plot={shortPlot} imageError={hasError} />
     </article>
   )
 }

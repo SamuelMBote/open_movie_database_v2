@@ -1,22 +1,30 @@
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 
-export default function useValidURL(valueToVerify: string) {
-  const [url, setURL] = useState<URL | null>(null)
-  const [urlError, setURLError] = useState<boolean>(false)
-
-
-  useEffect(() => {
-    function verifyURL(value: string) {
-      try {
-        const valid = new URL(value)
-        setURL(valid)
-        setURLError(false)
-      } catch (error) {
-        setURLError(true)
-      }
+export default function useValidURL(value: string) {
+  return useMemo(() => {
+    if (!value.trim()) {
+      return {
+        url: null,
+        urlError: false,
+      };
     }
-    verifyURL(valueToVerify)
-  }, [valueToVerify])
 
-  return { url, urlError, setURLError }
+    try {
+      const url = new URL(value);
+
+      if (!["http:", "https:"].includes(url.protocol)) {
+        throw new Error();
+      }
+
+      return {
+        url,
+        urlError: false,
+      };
+    } catch {
+      return {
+        url: null,
+        urlError: true,
+      };
+    }
+  }, [value]);
 }

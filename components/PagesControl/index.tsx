@@ -59,25 +59,31 @@ const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
       <Pagination>
         <PaginationContent>
           <PaginationItem>
-            <PaginationPrevious href={'#'} onClick={(event) => {
-              event.stopPropagation()
-              event.preventDefault()
-              if (!(currentPage > 1)) {
-                return
-              }
-              setPage(currentPage - 1)
+            <PaginationPrevious
+              className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
+              href={'#'} onClick={(event) => {
+                event.stopPropagation()
+                event.preventDefault()
+                if (!(currentPage > 1)) {
+                  return
+                }
+                setPage(currentPage - 1)
 
-            }} />
+              }} />
           </PaginationItem>
 
           {paginationRange.map((pageNumber, index) =>
             pageNumber === DOTS ? (
               <PaginationItem key={`${pageNumber}-${index}`}>
-                <PaginationEllipsis />
+                <PaginationEllipsis
+                  className='text-gold-200'
+
+                />
               </PaginationItem>
             ) : (
               <PaginationItem key={pageNumber}>
                 <PaginationLink
+                  className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
                   isActive={pageNumber === parameters.page}
                   href={`/page/${pageNumber}`} // ajuste conforme sua navegação
                   onClick={(event) => {
@@ -94,15 +100,18 @@ const PagesControl = ({ totalResults, currentPage = 1 }: PagesControlProps) => {
           )}
 
           <PaginationItem>
-            <PaginationNext href="#" onClick={(event) => {
-              event.stopPropagation()
-              event.preventDefault()
-              if (currentPage === pages) {
-                return
-              }
-              setPage(currentPage + 1)
+            <PaginationNext
+              className='text-gold-200 rounded-full hover:text-ocean-400 hover:bg-gold-200 dark:text-gold-200 dark:hover:bg-gold-200/50'
+              href="#"
+              onClick={(event) => {
+                event.stopPropagation()
+                event.preventDefault()
+                if (currentPage === pages) {
+                  return
+                }
+                setPage(currentPage + 1)
 
-            }} />
+              }} />
           </PaginationItem>
         </PaginationContent>
       </Pagination>

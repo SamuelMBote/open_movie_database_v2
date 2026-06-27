@@ -11,7 +11,7 @@ export default function MovieLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className=" container mx-auto my-auto rounded-2xl shadow-2xl/30  p-2 bg-linear-to-t from-gray-500 to-gray-600 ">
+    <div className="flex-col lg:flex-row p-4 flex gap-2 container mx-auto my-auto rounded-2xl *:shadow-2xl/30 *:rounded-2xl *:p-2 *:bg-ocean-400 *:dark:bg-ocean-400">
       {children}
     </div>
 
