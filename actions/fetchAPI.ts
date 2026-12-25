@@ -11,10 +11,12 @@ export default async function fetchAPI<T extends Search | FullMovie>(
 ): Promise<T | null> {
   const url =
     `${api_data_url}?apikey=${process.env.API_KEY}&${parameters_url.toString()}`;
-  const timeout = AbortSignal.timeout(10000);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
 
+  try {
     const response = await fetch(url, {
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: signal ? AbortSignal.any([signal, controller.signal]) : controller.signal,
     });
 
     if (!response.ok) {
@@ -36,4 +38,7 @@ export default async function fetchAPI<T extends Search | FullMovie>(
     }
 
     return verifiedData as T;
+  } finally {
+    clearTimeout(timeout);
+  }
 }

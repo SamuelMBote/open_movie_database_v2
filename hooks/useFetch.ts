@@ -38,12 +38,14 @@ export default function useFetch<T extends Search | FullMovie>() {
       setData(data.data as T)
       return data.data as T
     } catch (error) {
-      if (!controller.signal.aborted && error instanceof Error) {
+      if (controller.signal.aborted) return null
+      if (error instanceof Error) {
         toast.error(error.message, { description: 'Warning!' })
       }
       return null
     } finally {
       if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null
         setLoading(false)
       }
     }
@@ -52,6 +54,7 @@ export default function useFetch<T extends Search | FullMovie>() {
   useEffect(() => {
     return () => {
       abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
     };
   }, []);
 
