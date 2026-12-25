@@ -8,55 +8,43 @@ import { Spinner } from "@/components/ui/spinner";
 import countPages from "@/functions/countPages";
 import useFetch from "@/hooks/useFetch";
 import useSearchStore from "@/store/useSearchStore";
-import { useEffect, } from "react";
+import { useEffect } from "react";
 
 export default function Home() {
   const { parameters, searchData, setSearchData } = useSearchStore()
-  const { loading, data, fetchData } = useFetch<Search>();
-  const { loading: nextPageLoading, data: nextPageData, fetchData: fetchNextPageData } = useFetch<Search>();
-
-  const getData = async () => {
-    if (!parameters.search.trim()) return null
-    const search_parameters = new SearchParameters(parameters);
-    search_parameters.page = parameters?.page ?? 1
-    await fetchData('/api/search', search_parameters.parameters)
-  }
-  const getNextPageData = async (page: number) => {
-    if (!parameters.search.trim()) return null
-    const search_parameters = new SearchParameters(parameters);
-    search_parameters.page = page
-    await fetchNextPageData('/api/search', search_parameters.parameters)
-  }
-  useEffect(() => {
-
-    getData();
-    return () => { }
-  }, [parameters])
-
+  const { loading, fetchData } = useFetch<Search>();
 
   useEffect(() => {
-    if (data && parameters) {
-      const totalResults = typeof data.totalResults === 'string' ? parseInt(data.totalResults) : data.totalResults
-      const nextPage = parameters.page && parameters.page + 1
-      const totalPages = countPages(totalResults)
-      if (totalResults > 10 && nextPage && nextPage !== (totalPages + 1)) {
-        getNextPageData(nextPage)
-      } else {
-        setSearchData(data)
+    if (!parameters.search.trim()) return
+    let active = true
+
+    async function loadResults() {
+      const query = new SearchParameters(parameters)
+      const page = parameters.page ?? 1
+      query.page = page
+      const results = await fetchData('/api/search', query.parameters)
+      if (!active || !results) return
+
+      setSearchData(results)
+      if (page < countPages(results.totalResults)) {
+        query.page = page + 1
+        const next = await fetchData('/api/search', query.parameters)
+        if (active && next) {
+          setSearchData(new Search({
+            ...results,
+            Search: [...results.Search, ...next.Search.slice(0, 2)],
+          }))
+        }
       }
     }
-  }, [data])
 
-  useEffect(() => {
-    if (data && nextPageData) {
-      data.Search.push(...nextPageData.Search.slice(0, 2))
-      setSearchData(data)
-    }
-  }, [nextPageData])
+    void loadResults()
+    return () => { active = false }
+  }, [parameters, fetchData, setSearchData])
 
   return (
     <MainPanel>
-      {(loading || nextPageLoading) && <div className="container mx-auto flex items-center justify-center w-full h-full">
+      {loading && <div className="container mx-auto flex items-center justify-center w-full h-full">
         <Spinner className="size-20 text-white text-center" />
       </div>
       }

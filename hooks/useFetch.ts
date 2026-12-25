@@ -1,6 +1,6 @@
 import FullMovie from "@/classes/FullMovie";
 import Search from "@/classes/Search";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 export default function useFetch<T extends Search | FullMovie>() {
@@ -9,15 +9,14 @@ export default function useFetch<T extends Search | FullMovie>() {
   const abortControllerRef = useRef<AbortController | null>(null);
 
 
-  async function fetchData(localAPIURL: string, parameters: URLSearchParams) {
+  const fetchData = useCallback(async (localAPIURL: string, parameters: URLSearchParams) => {
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    setLoading(true)
+    setData(null)
 
     try {
-      abortControllerRef.current?.abort();
-
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
-      setLoading(true)
 
       const response = await fetch(localAPIURL, {
         method: 'POST',
@@ -32,18 +31,23 @@ export default function useFetch<T extends Search | FullMovie>() {
       }
 
       const data = await response.json();
-      if (!data) {
+      if (!data?.data) {
         throw new Error('Error on request movie')
       }
+      if (controller.signal.aborted) return null
       setData(data.data as T)
+      return data.data as T
     } catch (error) {
-      if (error instanceof Error) {
+      if (!controller.signal.aborted && error instanceof Error) {
         toast.error(error.message, { description: 'Warning!' })
       }
+      return null
     } finally {
-      setLoading(false)
+      if (abortControllerRef.current === controller) {
+        setLoading(false)
+      }
     }
-  }
+  }, [])
 
   useEffect(() => {
     return () => {
