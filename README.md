@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OMDBv² — Open Movie Database
 
-## Getting Started
+Aplicação web para pesquisar filmes, séries e episódios, ler sinopses diretamente nos pôsteres e explorar a ficha técnica de cada título. Desenvolvi esta segunda versão com **Next.js, React e TypeScript**, usando os dados da [OMDb API](https://www.omdbapi.com/).
 
-First, run the development server:
+[Explorar o código](#decisões-de-implementação) · [Executar localmente](#como-executar-localmente) · [Conhecer o autor](https://github.com/SamuelMBote)
+
+## Experimente uma busca
+
+Para comparar as adaptações de *Dune*, pesquise por `Dune`, selecione `Movie` e alterne o ano entre `1984` e `2021`.
+
+- **Na grade de resultados**, mantenha o cursor sobre um pôster por três segundos para carregar a sinopse curta. Em telas sensíveis ao toque, toque no pôster para ver a prévia.
+- **Na página de detalhes**, consulte a sinopse completa, a direção, o elenco, a duração, os prêmios e as avaliações disponíveis. Cada título tem um endereço próprio, como `/movie/tt1160419`, que você pode compartilhar.
+- **No rodapé**, alterne entre os temas claro e escuro. Por padrão, a aplicação acompanha a preferência do sistema.
+
+A interface está em inglês. A grade de pôsteres se adapta de duas a quatro colunas conforme a largura da tela.
+
+## Decisões de implementação
+
+### Carregar a sinopse sob demanda
+
+A busca inicial traz os dados necessários para montar a grade. Para evitar uma consulta de detalhes por pôster, o componente espera três segundos antes de solicitar a sinopse curta e iniciar o pré-carregamento da rota. Se o cursor sair antes desse prazo, o componente cancela a espera. [Componente Poster](components/Poster/index.tsx) · [Hook useHoverDelay](hooks/useHoverDelay.ts)
+
+### Manter os resultados alinhados à busca atual
+
+Ao trocar de página ou iniciar uma busca, a aplicação limpa a grade e cancela a requisição anterior com `AbortController`. Só a requisição atual pode encerrar o carregamento. Isso evita que uma resposta atrasada mostre filmes de outra consulta sob os novos filtros. [Hook useFetch](hooks/useFetch.ts) · [Estado da busca](store/useSearchStore.ts)
+
+### Completar a grade de quatro colunas
+
+A OMDb entrega até dez títulos por página. Quando há uma página seguinte, a aplicação faz uma consulta adicional e usa os dois primeiros títulos como prévia para completar a terceira linha no desktop. Esses títulos reaparecem no início da página seguinte. Se a consulta adicional falhar, os resultados principais continuam disponíveis. [Página de busca](app/%28home%29/page.tsx)
+
+### Consultar a OMDb pelo servidor
+
+O navegador envia as pesquisas para `POST /api/search` e as consultas de sinopse para `POST /api/movie`. A página de detalhes consulta a OMDb diretamente no servidor pelo ID do IMDb e usa o título e a sinopse nos metadados da página.
+
+Os três fluxos compartilham a [função fetchAPI](actions/fetchAPI.ts), que adiciona a chave no servidor e limita a consulta a dez segundos. As rotas internas retornam `404` quando a OMDb informa que o filme não foi encontrado e `502` quando a consulta ao serviço falha.
+
+## Tecnologias
+
+| Área | Tecnologias |
+| --- | --- |
+| Aplicação e rotas | Next.js 16 com App Router, React 19 e TypeScript |
+| Interface | Tailwind CSS 4, shadcn/ui, Lucide e next-themes |
+| Estado da busca e dos detalhes | Zustand |
+| Formulários e validação | React Hook Form e Zod |
+| Notificações | Sonner |
+
+## Como executar localmente
+
+Você precisa do Node.js 20.9 ou superior, do npm e de uma [chave da OMDb](https://www.omdbapi.com/apikey.aspx).
+
+### 1. Clone o repositório e instale as dependências
+
+```bash
+git clone https://github.com/SamuelMBote/open_movie_database_v2.git
+cd open_movie_database_v2
+npm ci
+```
+
+### 2. Configure a chave
+
+Crie um arquivo `.env.local` na raiz do projeto, ao lado de `package.json`, e substitua o valor abaixo pela sua chave.
+
+```dotenv
+API_KEY=sua_chave_da_omdb
+```
+
+Use o nome `API_KEY` para manter a chave disponível apenas no servidor. Reinicie o servidor de desenvolvimento se alterar o arquivo.
+
+### 3. Inicie a aplicação
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [localhost:3000](http://localhost:3000), digite pelo menos três caracteres no campo de busca e clique em **Search**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verificações e produção
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Finalidade |
+| --- | --- |
+| `npm run lint` | Verificar o código com ESLint |
+| `npx tsc --noEmit` | Verificar os tipos sem gerar arquivos JavaScript |
+| `npm run build` | Gerar a versão de produção |
+| `npm start` | Servir a versão gerada pelo build |
 
-## Learn More
+O build precisa de acesso ao Google Fonts para baixar as fontes Noto Sans e Playfair Display usadas no [layout](app/layout.tsx).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Desenvolvido por [Samuel MBote](https://github.com/SamuelMBote) com dados da [The Open Movie Database](https://www.omdbapi.com/).
