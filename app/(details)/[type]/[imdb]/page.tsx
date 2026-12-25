@@ -4,6 +4,7 @@ import FullMovie from '@/classes/FullMovie'
 import IDTitleParameters from '@/classes/IDTitleParameters'
 import DetailPanel from '@/components/DetailPanel'
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 type MetadataProps = {
   params: Promise<{ imdb: string }>
 }
@@ -34,6 +35,7 @@ const PageDetail = async ({ params }: { params: Promise<{ imdb: string, type: st
   movie_search.plot = 'full'
 
   const fullMovie = await fetchAPI<FullMovie>(movie_search.parameters)
+  if (!fullMovie) notFound()
 
   return (
     <DetailPanel data={fullMovie.object} />)
