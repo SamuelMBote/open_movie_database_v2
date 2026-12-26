@@ -2,7 +2,9 @@
 
 Aplicação web para pesquisar filmes, séries e episódios, ler sinopses diretamente nos pôsteres e explorar a ficha técnica de cada título. Desenvolvi esta segunda versão com **Next.js, React e TypeScript**, usando os dados da [OMDb API](https://www.omdbapi.com/).
 
-[Explorar o código](#decisões-de-implementação) · [Executar localmente](#como-executar-localmente) · [Conhecer o autor](https://github.com/SamuelMBote)
+O objetivo desta segunda versão é praticar o desenvolvimento de uma aplicação com Next.js e TypeScript, integrando uma API externa e cuidando da experiência de busca. O projeto explora consultas no servidor, gerenciamento de estado e carregamento de dados sob demanda, com atenção à organização do código e à interface responsiva.
+
+[Acessar a aplicação](https://open-movie-database-v2.vercel.app/) · [Explorar o código](#decisões-de-implementação) · [Executar localmente](#como-executar-localmente) · [Conhecer o autor](https://github.com/SamuelMBote)
 
 ## Experimente uma busca
 
